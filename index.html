@@ -1,0 +1,831 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InternTrack — Campus Placement, Internship &amp; Prep Tracker Portal</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & PALETTE (Indigo #4f46e5, Violet #7c3aed, Slate #f8fafc)
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --indigo-950: #1e1b4b;
+      --indigo-900: #312e81;
+      --indigo-700: #4338ca;
+      --indigo-600: #4f46e5;
+      --indigo-500: #6366f1;
+      --indigo-100: #e0e7ff;
+      --indigo-50: #eef2ff;
+      --violet-700: #6d28d9;
+      --violet-600: #7c3aed;
+      --violet-500: #8b5cf6;
+      --violet-100: #ede9fe;
+      --violet-50: #f5f3ff;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --amber-700: #b45309;
+      --amber-100: #fef3c7;
+      --sky-700: #0369a1;
+      --sky-100: #e0f2fe;
+      --rose-700: #be123c;
+      --rose-100: #ffe4e6;
+      --rose-50: #fff1f2;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 14px 30px rgba(30, 27, 75, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--slate-900);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       2. STICKY TOP NAVIGATION HEADER
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--indigo-600), var(--violet-600));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--slate-900);
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--violet-50);
+      color: var(--violet-700);
+      border: 1px solid var(--violet-100);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--slate-500);
+      display: block;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate-600);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--slate-900);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .nav-btn.active {
+      background: #ffffff;
+      color: var(--indigo-600);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .nav-pill-count {
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--indigo-100);
+      color: var(--indigo-700);
+    }
+
+    /* ==========================================================================
+       3. BUTTONS & FORM CONTROLS
+       ========================================================================== */
+    .btn {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 12.5px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--indigo-600), var(--violet-600));
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--indigo-700), var(--violet-700));
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--slate-700);
+      border: 1px solid var(--slate-300);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--indigo-600);
+      color: var(--indigo-600);
+      background: var(--indigo-50);
+    }
+
+    .btn-danger-sm {
+      background: var(--rose-50);
+      color: var(--rose-700);
+      border: 1px solid #fecdd3;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .btn-danger-sm:hover {
+      background: var(--rose-100);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--slate-900);
+      background: #ffffff;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--indigo-600);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    /* ==========================================================================
+       4. MAIN WORKSPACE & STUDENT IDENTITY BANNER
+       ========================================================================== */
+    .main-container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 20px 56px;
+      flex: 1;
+    }
+
+    .student-banner {
+      background: linear-gradient(135deg, var(--indigo-950) 0%, var(--indigo-600) 56%, var(--violet-600) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .banner-course-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #ede9fe;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .student-banner h1 {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .student-meta {
+      font-size: 14px;
+      color: #e0e7ff;
+    }
+
+    .student-meta strong {
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14.5px;
+    }
+
+    .cycle-card {
+      background: rgba(15, 23, 42, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      text-align: right;
+      min-width: 195px;
+    }
+
+    .cycle-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ddd6fe;
+      margin-bottom: 2px;
+    }
+
+    .cycle-value {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    /* View Panels */
+    .view-section {
+      display: none;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       5. KPI CARDS, PIPELINE BARS & OVERVIEW GRID
+       ========================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-500);
+    }
+
+    .kpi-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .icon-indigo { background: var(--indigo-50); color: var(--indigo-600); }
+    .icon-violet { background: var(--violet-50); color: var(--violet-600); }
+    .icon-emerald { background: var(--emerald-50); color: var(--emerald-600); }
+    .icon-amber { background: var(--amber-100); color: var(--amber-700); }
+
+    .kpi-num {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--slate-500);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 880px) {
+      .overview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    /* Animated Pipeline Stage Breakdown Bars */
+    .pipeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .stage-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stage-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    .stage-track {
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--slate-200);
+    }
+
+    .stage-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fill-Applied { background: var(--sky-700); }
+    .fill-OA { background: var(--violet-600); }
+    .fill-Interview { background: var(--indigo-600); }
+    .fill-Offer { background: var(--emerald-600); }
+
+    /* Forms */
+    .stack-form {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    /* ==========================================================================
+       6. TABLES, STAGE BADGES & APPLICATIONS PIPELINE VIEW
+       ========================================================================== */
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .pill-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--slate-300);
+      background: #ffffff;
+      color: var(--slate-600);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--indigo-600);
+      color: var(--indigo-600);
+    }
+
+    .filter-pill.active {
+      background: var(--indigo-600);
+      border-color: var(--indigo-600);
+      color: #ffffff;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex: 0 1 300px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--slate-500);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      padding-left: 34px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #ffffff;
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 11px 14px;
+      background: var(--bg-subtle);
+      color: var(--slate-600);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--slate-200);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: middle;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .stage-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-Applied { background: var(--sky-100); color: var(--sky-700); }
+    .badge-OA { background: var(--violet-100); color: var(--violet-700); }
+    .badge-Interview { background: var(--indigo-100); color: var(--indigo-700); }
+    .badge-Offer { background: var(--emerald-100); color: var(--emerald-700); }
+
+    .inline-stage-select {
+      width: auto;
+      min-width: 138px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .select-Applied { background: var(--sky-100); color: var(--sky-700); border-color: #bae6fd; }
+    .select-OA { background: var(--violet-100); color: var(--violet-700); border-color: #ddd6fe; }
+    .select-Interview { background: var(--indigo-100); color: var(--indigo-700); border-color: #c7d2fe; }
+    .select-Offer { background: var(--emerald-100); color: var(--emerald-700); border-color: #a7f3d0; }
+
+    /* ==========================================================================
+       7. VIEW 3: PREP TRACKER (TRACKS, CHECKBOXES, MASTERY BARS & ADD FORM)
+       ========================================================================== */
+    .prep-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .prep-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tracks-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .track-card {
+      background: var(--bg-card);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .track-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .track-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .track-mastery-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--violet-50);
+      color: var(--violet-700);
+      border: 1px solid var(--violet-100);
+    }
+
+    .track-mastery-pill.done {
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+      border-color: #a7f3d0;
+    }
+
+    .mastery-track {
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .mastery-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--indigo-600), var(--violet-600));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .mastery-fill.done {
+      background: var(--emerald-600);
+    }
+
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .topic-item.completed {
+      background: #ffffff;
+      border-color: #c7d2fe;
+    }
+
+    .topic-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .topic-left input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--indigo-600);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .topic-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--slate-900);
+      display: block;
+    }
+
+    .topic-item.completed .topic-name {
+      text-decoration: line-through;
+      color: var(--slate-500);
+    }
+
+    .topic-note {
+      font-size: 12px;
+      color: var(--slate-600);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* ====================================================================
